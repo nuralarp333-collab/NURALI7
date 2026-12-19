@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БАТЫРБЕКОВ НУРАЛИ — веб-дизайнер и разработчик</title>
+<meta name="description" content="Портфолио веб-дизайнера и разработчика: сайты, айдентика и интерфейсы.">
+<script>
+  // Тема применяется до отрисовки, чтобы не было мигания
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2F4F7; --surface: #FFFFFF; --ink: #111A24; --mute: #5B6773;
+    --line: #D9DFE6; --accent: #2F44E0; --accent-ink: #FFFFFF;
+    --radius: 18px; --max: 1120px;
+    --display: 'Unbounded', 'Onest', system-ui, sans-serif;
+    --text: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F151C; --surface: #161E27; --ink: #E9EEF3; --mute: #8D99A6;
+    --line: #27313C; --accent: #8FA0FF; --accent-ink: #0F151C;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 17px/1.65 var(--text); -webkit-font-smoothing: antialiased;
+    transition: background .3s, color .3s;
+  }
+  a { color: inherit; }
+  img, svg { max-width: 100%; display: block; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Шапка */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font: 500 16px var(--display); text-decoration: none; letter-spacing: -.02em; }
+  nav { display: flex; align-items: center; gap: 6px; }
+  nav a.link {
+    text-decoration: none; padding: 8px 14px; border-radius: 99px;
+    color: var(--mute); font-size: 15px; font-weight: 500; transition: color .2s, background .2s;
+  }
+  nav a.link:hover { color: var(--ink); }
+  nav a.link.on { color: var(--ink); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+  .icon-btn {
+    width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 50%; transition: transform .2s, border-color .2s;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .icon-btn:active { transform: scale(.92); }
+  .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .moon { display: none; }
+  [data-theme="dark"] .sun { display: none; }
+  [data-theme="dark"] .moon { display: block; }
+  .burger { display: none; }
+
+  /* Главный экран */
+  .hero { padding: clamp(64px, 12vw, 140px) 0 clamp(56px, 9vw, 110px); }
+  .status {
+    display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px;
+    border: 1px solid var(--line); border-radius: 99px; background: var(--surface);
+    font-size: 14px; color: var(--mute);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2DBE7E; box-shadow: 0 0 0 0 rgba(45,190,126,.5); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(45,190,126,0); } 100% { box-shadow: 0 0 0 0 rgba(45,190,126,0); } }
+  h1 {
+    font: 500 clamp(34px, 6.4vw, 76px)/1.08 var(--display);
+    letter-spacing: -.04em; margin: 28px 0 24px; max-width: 15ch; text-wrap: balance;
+  }
+  .lead { font-size: clamp(18px, 2vw, 21px); color: var(--mute); max-width: 52ch; margin: 0 0 36px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 24px; border-radius: 99px; font: 500 16px var(--text); cursor: pointer;
+    text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    transition: transform .2s, border-color .2s, background .2s;
+  }
+  .btn:hover { border-color: var(--ink); }
+  .btn:active { transform: scale(.97); }
+  .btn.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.main:hover { filter: brightness(1.08); }
+
+  /* Секции */
+  section { padding: clamp(56px, 8vw, 104px) 0; border-top: 1px solid var(--line); }
+  h2 { font: 500 clamp(26px, 3.6vw, 40px)/1.15 var(--display); letter-spacing: -.03em; margin: 0 0 14px; }
+  .sub { color: var(--mute); max-width: 54ch; margin: 0 0 36px; }
+
+  /* Работы */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .chip {
+    padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line); background: transparent;
+    color: var(--mute); font: 500 14px var(--text); cursor: pointer; transition: all .2s;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+  .work { grid-column: span 6; display: flex; flex-direction: column; gap: 14px; text-decoration: none; }
+  .work.wide { grid-column: span 12; }
+  .work.hide { display: none; }
+  .tile {
+    position: relative; overflow: hidden; border-radius: var(--radius);
+    aspect-ratio: 16 / 10; background: var(--t1); border: 1px solid var(--line);
+  }
+  .work.wide .tile { aspect-ratio: 21 / 9; }
+  .tile i { position: absolute; display: block; background: var(--t2); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .tile i:nth-child(1) { width: 46%; aspect-ratio: 1; border-radius: 50%; right: -8%; top: -18%; }
+  .tile i:nth-child(2) { width: 34%; height: 46%; left: 10%; bottom: -10%; border-radius: 14px 14px 0 0; opacity: .75; }
+  .tile i:nth-child(3) { width: 14%; aspect-ratio: 1; left: 52%; bottom: 14%; border-radius: 10px; opacity: .45; }
+  .work:hover .tile i:nth-child(1) { transform: translate(-6%, 8%) scale(1.08); }
+  .work:hover .tile i:nth-child(2) { transform: translateY(-8%); }
+  .work:hover .tile i:nth-child(3) { transform: rotate(18deg) translateY(-30%); }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .meta h3 { margin: 0; font: 500 19px var(--text); letter-spacing: -.01em; }
+  .meta span { color: var(--mute); font-size: 14px; white-space: nowrap; }
+  .work p { margin: 0; color: var(--mute); font-size: 15px; max-width: 56ch; }
+
+  /* Обо мне */
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 80px); }
+  .about p { margin: 0 0 16px; max-width: 58ch; }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  dl div { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--mute); }
+  dd { margin: 0; text-align: right; font-weight: 500; }
+
+  /* Контакты */
+  .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .mail { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; }
+  form { display: grid; gap: 18px; padding: clamp(20px, 3vw, 32px); background: var(--surface); border: 1px solid var(--line); border-radius: 24px; }
+  .field { display: grid; gap: 6px; }
+  label { font-size: 14px; font-weight: 500; }
+  input, textarea {
+    width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: 400 16px var(--text); transition: border-color .2s, box-shadow .2s;
+  }
+  textarea { min-height: 130px; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .field.bad input, .field.bad textarea { border-color: #E5484D; }
+  .err { color: #E5484D; font-size: 13px; min-height: 0; display: none; }
+  .field.bad .err { display: block; }
+  .ok { display: none; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, #2DBE7E 16%, transparent); font-size: 15px; }
+  form.sent .ok { display: block; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--mute); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* Всплывающее уведомление и кнопка «наверх» */
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 99px; font-size: 14px; font-weight: 500;
+    transition: opacity .25s, transform .25s; z-index: 40;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .up { position: fixed; right: 20px; bottom: 20px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .2s; z-index: 30; }
+  .up.show { opacity: 1; pointer-events: auto; }
+
+  @media (max-width: 820px) {
+    .burger { display: grid; }
+    nav { position: absolute; left: 0; right: 0; top: 68px; flex-direction: column; align-items: stretch; gap: 4px;
+      padding: 12px 20px 20px; background: var(--bg); border-bottom: 1px solid var(--line); display: none; }
+    nav.open { display: flex; }
+    nav a.link { padding: 14px 16px; font-size: 17px; }
+    .about, .contact { grid-template-columns: 1fr; }
+    .work, .work.wide { grid-column: span 12; }
+    .work.wide .tile { aspect-ratio: 16 / 10; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a href="#top" class="logo">НУРАЛИ</a>
+    <nav id="nav" aria-label="Основное меню">
+      <a class="link" href="#works">Работы</a>
+      <a class="link" href="#about">Обо мне</a>
+      <a class="link" href="#contact">+996508488388</a>
+    </nav>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" id="theme" aria-label="Переключить тему">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="status"><span class="dot"></span><span id="greet">Здравствуйте</span></div>
+    <h1>Делаю сайты, которыми приятно пользоваться</h1>
+    <p class="lead">Веб-дизайнер и разработчик. Придумываю и собираю спокойные, быстрые интерфейсы, в которых ничего лишнего.</p>
+    <div class="actions">
+      <a class="btn main" href="#works">Смотреть работы</a>
+      <a class="btn" href="#contact">Обсудить проект</a>
+    </div>
+  </div>
+
+  <section id="works">
+    <div class="wrap">
+      <h2>Избранные работы</h2>
+      <p class="sub">Выберите направление, чтобы увидеть только нужные проекты.</p>
+      <div class="filters" role="group" aria-label="Фильтр работ">
+        <button class="chip" data-f="all" aria-pressed="true">Все</button>
+        <button class="chip" data-f="web" aria-pressed="false">Сайты</button>
+        <button class="chip" data-f="app" aria-pressed="false">Приложения</button>
+        <button class="chip" data-f="brand" aria-pressed="false">Айдентика</button>
+      </div>
+      <div class="grid">
+        <a class="work wide" href="#contact" data-c="web">
+          <div class="tile" style="--t1:#DCE3FF;--t2:#4B5DF0"><i></i><i></i><i></i></div>
+          <div class="meta"><h3>Лавка «Зерно»</h3><span>Сайт, 2025</span></div>
+          <p>Интернет-магазин кофе с быстрым заказом в два шага и аккуратной карточкой товара.</p>
+        </a>
+        <a class="work" href="#contact" data-c="app">
+          <div class="tile" style="--t1:#D7F0E6;--t2:#2BA77A"><i></i><i></i><i></i></div>
+          <div class="meta"><h3>Ритм</h3><span>Приложение, 2025</span></div>
+          <p>Трекер привычек с мягкими напоминаниями и понятной недельной статистикой.</p>
+        </a>
+        <a class="work" href="#contact" data-c="brand">
+          <div class="tile" style="--t1:#FBE3D6;--t2:#E8743B"><i></i><i></i><i></i></div>
+          <div class="meta"><h3>Студия «Тихо»</h3><span>Айдентика, 2024</span></div>
+          <p>Логотип, цвета и шрифты для небольшой студии звукозаписи.</p>
+        </a>
+        <a class="work" href="#contact" data-c="web">
+          <div class="tile" style="--t1:#E8E1F7;--t2:#7B5BD6"><i></i><i></i><i></i></div>
+          <div class="meta"><h3>Архив идей</h3><span>Сайт, 2024</span></div>
+          <p>Личный блог с поиском по заметкам и светлой и тёмной темами.</p>
+        </a>
+        <a class="work" href="#contact" data-c="app">
+          <div class="tile" style="--t1:#D9ECF7;--t2:#2D8FC9"><i></i><i></i><i></i></div>
+          <div class="meta"><h3>Берег</h3><span>Приложение, 2024</span></div>
+          <p>Планировщик поездок: маршруты, билеты и заметки в одном месте.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>Обо мне</h2>
+        <p>Шесть лет занимаюсь веб-дизайном и разработкой. Мне нравится, когда сайт открывается мгновенно, читается без усилий и работает одинаково хорошо на телефоне и на большом экране.</p>
+        <p>Веду проект от идеи до запуска: обсуждаем задачу, рисую макеты, верстаю и помогаю с публикацией. Всё прозрачно и по шагам.</p>
+      </div>
+      <dl>
+        <div><dt>Опыт</dt><dd>6 лет</dd></div>
+        <div><dt>Инструменты</dt><dd>Figma, HTML, CSS, JavaScript</dd></div>
+        <div><dt>Срок проекта</dt><dd>от 2 недель</dd></div>
+        <div><dt>Отвечаю</dt><dd>в течение суток</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Расскажите о задаче</h2>
+        <p class="sub">Напишите пару строк о проекте. Отвечу и предложу следующий шаг.</p>
+        <p style="margin:0;color:var(--mute)">Или напишите напрямую:</p>
+        <div class="mail">
+          <a href="mailto:hello@example.com" style="font-weight:500">hello@example.com</a>
+          <button class="icon-btn" id="copy" aria-label="Скопировать почту">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+          </button>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <div class="field"><label for="n">Имя</label><input id="n" name="name" autocomplete="name" placeholder="Как к вам обращаться"><span class="err">Введите ваше имя</span></div>
+        <div class="field"><label for="e">Почта</label><input id="e" name="email" type="email" autocomplete="email" placeholder="name@mail.com"><span class="err">Проверьте адрес почты</span></div>
+        <div class="field"><label for="m">Сообщение</label><textarea id="m" name="message" placeholder="Что нужно сделать и к какому сроку"></textarea><span class="err">Напишите хотя бы несколько слов</span></div>
+        <button class="btn main" type="submit">Отправить сообщение</button>
+        <div class="ok" role="status">Сообщение отправлено. Отвечу в течение суток.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="y"></span> Алия Нурова</span><span>Сделано с вниманием к деталям</span></div>
+</footer>
+
+<button class="icon-btn up" id="up" aria-label="Наверх"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+
+  // Уведомление
+  let tt;
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // Тема
+  $('#theme').addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Мобильное меню
+  const nav = $('#nav'), burger = $('#burger');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+  // Приветствие и время
+  function tick() {
+    const d = new Date(), h = d.getHours();
+    const hi = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
+    const time = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    $('#greet').textContent = hi + '. У меня сейчас ' + time + ', беру новые проекты';
+  }
+  tick(); setInterval(tick, 30000);
+
+  // Фильтр работ
+  $$('.chip').forEach(c => c.addEventListener('click', () => {
+    $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+    const f = c.dataset.f;
+    const items = $$('.work');
+    items.forEach(w => w.classList.toggle('hide', f !== 'all' && w.dataset.c !== f));
+    // Первая видимая карточка становится широкой только в режиме «Все»
+    items.forEach(w => w.classList.remove('wide'));
+    if (f === 'all') items[0].classList.add('wide');
+  }));
+
+  // Подсветка пункта меню при прокрутке
+  const links = $$('nav a.link');
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('section').forEach(s => io.observe(s));
+
+  // Копирование почты
+  $('#copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('hello@example.com'); toast('Почта скопирована'); }
+    catch (e) { toast('Не удалось скопировать'); }
+  });
+
+  // Форма
+  const form = $('#form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('#n'), em = $('#e'), m = $('#m');
+    const rules = [[n, n.value.trim().length > 1], [em, /^\S+@\S+\.\S+$/.test(em.value.trim())], [m, m.value.trim().length > 9]];
+    let ok = true;
+    rules.forEach(([el, valid]) => { el.parentElement.classList.toggle('bad', !valid); if (!valid) ok = false; });
+    if (!ok) { rules.find(r => !r[1])[0].focus(); return; }
+    // Здесь можно подключить отправку на сервер или сервис форм
+    form.classList.add('sent'); form.reset(); toast('Сообщение отправлено');
+  });
+  $$('#form input, #form textarea').forEach(el => el.addEventListener('input', () => {
+    el.parentElement.classList.remove('bad'); form.classList.remove('sent');
+  }));
+
+  // Кнопка «наверх» и год
+  const up = $('#up');
+  addEventListener('scroll', () => up.classList.toggle('show', scrollY > 700), { passive: true });
+  up.addEventListener('click', () => scrollTo({ top: 0 }));
+  $('#y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
